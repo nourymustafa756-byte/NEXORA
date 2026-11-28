@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>العنصر الأول | NEXORA</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="css/bootstrap.rtl.min.css">
+
+    <!-- تنسيقات الموقع -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .lesson-content {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 45px auto;
+            padding: 35px;
+            background-color: #F7FCFF;
+            border-radius: 25px;
+            box-shadow: 0 4px 15px rgba(7, 27, 54, 0.10);
+        }
+
+        .lesson-text {
+            flex: 1;
+            text-align: right;
+            color: #071B36;
+            line-height: 2;
+            font-size: 20px;
+        }
+
+        .lesson-text h2 {
+            color: #071B36;
+            font-size: 27px;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .lesson-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .lesson-image img {
+            width: 100%;
+            max-width: 450px;
+            height: auto;
+            border-radius: 20px;
+            object-fit: contain;
+        }
+
+        .lesson-navigation {
+            display: flex;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto 40px;
+            padding: 0 35px;
+        }
+
+        .lesson-navigation a {
+            display: inline-block;
+            background-color: #071B36;
+            color: #FFFFFF;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .lesson-navigation a:hover {
+            background-color: #63C7E8;
+            color: #071B36;
+        }
+
+        @media (max-width: 768px) {
+            .lesson-content {
+                flex-direction: column;
+                margin: 25px 15px;
+                padding: 20px;
+            }
+
+            .lesson-navigation {
+                padding: 0 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- رأس الصفحة -->
+    <header>
+        <div class="brand">
+            <img src="images/logo.png" alt="شعار NEXORA">
+
+            <h1 class="site-title">
+                <strong>
+                    هيا بنا نتعرف على الأنظمة الذكية وكيف تؤثر على التغيرات المناخية
+                </strong>
+            </h1>
+        </div>
+
+        <!-- القائمة الرئيسية -->
+        <nav id="nav">
+            <ul>
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="intro.html">المقدمة</a></li>
+                <li><a href="objectives.html">الأهداف</a></li>
+                <li><a href="elements.html" class="active">العناصر</a></li>
+                <li><a href="quizzes.html">الاختبارات</a></li>
+                <li><a href="about.html">من نحن</a></li>
+                <li><a href="contact.html">تواصل معنا</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main>
+
+        <section class="lesson-content">
+
+            <div class="lesson-text">
+
+                <h2>مفهوم الأنظمة الذكية المترابطة</h2>
+
+                <p>
+                    تُعرَّف الأنظمة الذكية (Smart Systems) بأنها أنظمة تكنولوجية
+                    متكاملة تجمع بين العتاد (Hardware) مثل المستشعرات والأجهزة،
+                    والبرمجيات المتقدمة (Software) المدعومة بالذكاء الاصطناعي
+                    وتقنيات الاتصال. تمتاز هذه الأنظمة بقدرتها على جمع البيانات
+                    من بيئتها المحيطة، وتحليلها بشكل فوري، ثم اتخاذ قرارات آليّة
+                    أو تنفيذ إجراءات مناسبة للتكيف مع الظروف المتغيرة دون الحاجة
+                    لتفاعل بشري مستمر.
+                </p>
+
+            </div>
+
+            <div class="lesson-image">
+                <img src="images/element1.png"
+                     alt="صورة توضيحية لمفهوم الأنظمة الذكية المترابطة">
+            </div>
+
+        </section>
+
+        <!-- أزرار التنقل -->
+        <div class="lesson-navigation">
+
+            <a href="elements.html">العودة للعناصر</a>
+
+            <a href="element2.html">العنصر التالي ←</a>
+
+        </div>
+
+    </main>
+
+    <!-- تذييل الصفحة -->
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; NEXORA 2026</p>
+    </footer>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

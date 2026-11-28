@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الاختبارات | NEXORA</title>
+
+    <link rel="stylesheet" href="css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .quiz-page {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 25px;
+        }
+
+        .quiz-page h2 {
+            text-align: center;
+            margin-bottom: 15px;
+            color: #17365d;
+        }
+
+        .quiz-description {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #555;
+        }
+
+        .quiz-progress {
+            margin-bottom: 25px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: #e5e5e5;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #19a7ce;
+            transition: width 0.3s ease;
+        }
+
+        .question-box {
+            background: #f5f9fc;
+            border: 1px solid #d8e5ef;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .question-number {
+            color: #168aad;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .question-text {
+            font-size: 20px;
+            font-weight: bold;
+            line-height: 1.8;
+        }
+
+        .answers-box {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .answer-option {
+            display: block;
+            width: 100%;
+            text-align: right;
+            background: white;
+            border: 2px solid #dce5ec;
+            border-radius: 10px;
+            padding: 14px 18px;
+            font-size: 17px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .answer-option:hover:not(:disabled) {
+            border-color: #19a7ce;
+            background: #f0fbff;
+        }
+
+        .answer-option.selected {
+            border-color: #168aad;
+            background: #e4f6fc;
+        }
+
+        .answer-option.correct {
+            border-color: #198754;
+            background: #e5f5ec;
+        }
+
+        .answer-option.wrong {
+            border-color: #dc3545;
+            background: #fce8e8;
+        }
+
+        .answer-option:disabled {
+            cursor: default;
+            opacity: 1;
+        }
+
+        .feedback-box {
+            display: none;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .feedback-box.correct-feedback {
+            display: block;
+            background: #e5f5ec;
+            color: #146c43;
+        }
+
+        .feedback-box.wrong-feedback {
+            display: block;
+            background: #fce8e8;
+            color: #b02a37;
+        }
+
+        .quiz-navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .quiz-navigation button,
+        .result-box button {
+            border: none;
+            border-radius: 8px;
+            padding: 12px 25px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .check-btn {
+            background: #168aad;
+            color: white;
+        }
+
+        .next-btn {
+            background: #17365d;
+            color: white;
+        }
+
+        .prev-btn {
+            background: #6c757d;
+            color: white;
+        }
+
+        .quiz-navigation button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .result-box {
+            display: none;
+            background: #f5f9fc;
+            border: 1px solid #d8e5ef;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .result-box h3 {
+            color: #17365d;
+            margin-bottom: 15px;
+        }
+
+        .result-score {
+            font-size: 28px;
+            font-weight: bold;
+            color: #168aad;
+            margin: 20px 0;
+        }
+
+        .restart-btn {
+            background: #168aad;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .quiz-page {
+                margin: 20px 10px;
+                padding: 15px;
+            }
+
+            .question-text {
+                font-size: 18px;
+            }
+
+            .answer-option {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">
+        <img src="images/logo.png" alt="شعار NEXORA">
+        <h1 class="site-title">
+            <strong>هيا بنا نتعرف على الأنظمة الذكية وكيف تؤثر على التغيرات المناخية</strong>
+        </h1>
+    </div>
+
+    <nav id="nav">
+        <ul>
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="intro.html">المقدمة</a></li>
+            <li><a href="objectives.html">الأهداف</a></li>
+            <li><a href="elements.html">العناصر</a></li>
+            <li><a href="quizzes.html" class="active">الاختبارات</a></li>
+            <li><a href="about.html">من نحن</a></li>
+            <li><a href="contact.html">تواصل معنا</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="quiz-page">
+
+    <h2>اختبر معلوماتك</h2>
+
+    <p class="quiz-description">
+        أجب عن الأسئلة التالية للتأكد من فهمك لموضوع الأنظمة الذكية وتأثيرها على التغيرات المناخية.
+        لكل سؤال درجة واحدة، والدرجة النهائية 12 درجة.
+    </p>
+
+    <div id="quiz-content">
+
+        <div class="quiz-progress">
+            <div class="progress-info">
+                <span id="question-counter">السؤال 1 من 12</span>
+                <span id="answered-counter">تمت الإجابة: 0 من 12</span>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+
+        <div class="question-box">
+            <div class="question-number" id="question-number">
+                السؤال الأول
+            </div>
+
+            <div class="question-text" id="question-text"></div>
+        </div>
+
+        <div class="answers-box" id="answers-box"></div>
+
+        <div class="feedback-box" id="feedback-box"></div>
+
+        <div class="quiz-navigation">
+            <button class="prev-btn" id="prev-btn" type="button">
+                السؤال السابق
+            </button>
+
+            <button class="check-btn" id="check-btn" type="button" disabled>
+                تأكيد الإجابة
+            </button>
+
+            <button class="next-btn" id="next-btn" type="button" disabled>
+                السؤال التالي
+            </button>
+        </div>
+
+    </div>
+
+    <div class="result-box" id="result-box">
+        <h3>انتهيت من الاختبار!</h3>
+
+        <p>لقد أكملت الإجابة عن جميع الأسئلة.</p>
+
+        <div class="result-score" id="result-score"></div>
+
+        <p id="result-message"></p>
+
+        <button class="restart-btn" id="restart-btn" type="button">
+            إعادة الاختبار
+        </button>
+    </div>
+
+</main>
+
+<footer>
+    <p>جميع الحقوق محفوظة &copy; NEXORA 2026</p>
+</footer>
+
+<script src="js/bootstrap.bundle.min.js"></script>
+
+<script>
+    const questions = [
+        {
+            question: "أي من التقنيات التالية تسمح للأجهزة بالاتصال بالإنترنت وتبادل البيانات؟",
+            options: ["AI", "IOT", "VR", "Robotics"],
+            correct: 1
+        },
+        {
+            question: "ما هي الوظيفة الرئيسية للذكاء الاصطناعي؟",
+            options: [
+                "نقل البيانات فقط",
+                "تصنيع الأجهزة",
+                "تحليل البيانات واتخاذ القرارات",
+                "تشغيل الإنترنت"
+            ],
+            correct: 2
+        },
+        {
+            question: "ما الاسم الذي يطلق على الأنظمة التي تجمع بين IOT وAI وRobotics؟",
+            options: [
+                "الأنظمة الذكية المترابطة",
+                "الأنظمة اليدوية",
+                "الأنظمة الميكانيكية",
+                "الأنظمة التقليدية"
+            ],
+            correct: 0
+        },
+        {
+            question: "كيف يساعد IOT في المنزل الذكي؟",
+            options: [
+                "عن طريق إيقاف جميع الأجهزة",
+                "عن طريق إصلاح الأجهزة المعطلة",
+                "عن طريق ربط الأجهزة بالإنترنت للتحكم فيها",
+                "عن طريق تشغيل الأجهزة يدوياً"
+            ],
+            correct: 2
+        },
+        {
+            question: "لماذا يعتبر الذكاء الاصطناعي مهماً في الأنظمة الذكية؟",
+            options: [
+                "لأنه يحلل البيانات ويتخذ قرارات ذكية",
+                "لأنه يصنع الأجهزة",
+                "لأنه يصلح الأجهزة المعطلة",
+                "لأنه يوفر الإنترنت مجاناً"
+            ],
+            correct: 0
+        },
+        {
+            question: "كيف يمكن للروبوتات المساعدة في الزراعة؟",
+            options: [
+                "عن طريق بيع المحاصيل",
+                "عن طريق سقي النباتات تلقائياً",
+                "عن طريق إيقاف المزارع",
+                "عن طريق تخزين المياه فقط"
+            ],
+            correct: 1
+        },
+        {
+            question: "ما الدور الرئيسي لأجهزة الاستشعار في IOT؟",
+            options: [
+                "إرسال رسائل نصية",
+                "تشغيل الأجهزة يدوياً",
+                "جمع البيانات ونقلها",
+                "إصلاح الشبكات"
+            ],
+            correct: 2
+        },
+        {
+            question: "كيف يمكن للأنظمة الذكية المساعدة في تقليل التلوث؟",
+            options: [
+                "عن طريق زيادة عوادم السيارات",
+                "عن طريق تجاهل المشكلة",
+                "عن طريق إيقاف جميع المصانع",
+                "عن طريق مراقبة جودة الهواء واقتراح حلول"
+            ],
+            correct: 3
+        },
+        {
+            question: "إذا كانت السيارة مزودة بـ IOT وAI، ماذا يمكن أن تفعل عند حدوث عطل؟",
+            options: [
+                "إرسال رسالة إلى مركز الصيانة مع تحديد الموقع",
+                "إيقاف التشغيل دون إبلاغ السائق",
+                "الانتظار حتى يكتشف السائق العطل",
+                "إغلاق جميع الأنظمة"
+            ],
+            correct: 0
+        },
+        {
+            question: "كيف يمكن لـ AI المساعدة في إدارة الطاقة في المنزل الذكي؟",
+            options: [
+                "عن طريق تشغيل الأجهزة بشكل عشوائي",
+                "عن طريق تحليل أنماط الاستخدام وتوفير الطاقة",
+                "عن طريق إيقاف الكهرباء بالكامل",
+                "عن طريق زيادة استهلاك الطاقة"
+            ],
+            correct: 1
+        },
+        {
+            question: "من المشكلات البيئية المرتبطة بالتغيرات المناخية:",
+            options: [
+                "ارتفاع درجات الحرارة",
+                "انخفاض استخدام التكنولوجيا",
+                "زيادة القراءة",
+                "انتشار الكتب"
+            ],
+            correct: 0
+        },
+        {
+            question: "تساعد الأنظمة الذكية في حماية البيئة من خلال:",
+            options: [
+                "ترشيد استهلاك الطاقة",
+                "زيادة استهلاك الكهرباء دون حاجة",
+                "إهدار الموارد الطبيعية",
+                "زيادة الانبعاثات"
+            ],
+            correct: 0
+        }
+    ];
+
+    const letters = ["أ", "ب", "ج", "د"];
+
+    let currentQuestion = 0;
+    let userAnswers = new Array(questions.length).fill(null);
+    let checkedAnswers = new Array(questions.length).fill(false);
+
+    const questionCounter = document.getElementById("question-counter");
+    const answeredCounter = document.getElementById("answered-counter");
+    const progressFill = document.getElementById("progress-fill");
+    const questionNumber = document.getElementById("question-number");
+    const questionText = document.getElementById("question-text");
+    const answersBox = document.getElementById("answers-box");
+    const feedbackBox = document.getElementById("feedback-box");
+
+    const prevBtn = document.getElementById("prev-btn");
+    const checkBtn = document.getElementById("check-btn");
+    const nextBtn = document.getElementById("next-btn");
+
+    const quizContent = document.getElementById("quiz-content");
+    const resultBox = document.getElementById("result-box");
+
+    function renderQuestion() {
+        const q = questions[currentQuestion];
+        const isChecked = checkedAnswers[currentQuestion];
+
+        questionCounter.textContent =
+            `السؤال ${currentQuestion + 1} من ${questions.length}`;
+
+        questionNumber.textContent =
+            `السؤال ${currentQuestion + 1}`;
+
+        questionText.textContent = q.question;
+
+        answersBox.innerHTML = "";
+        feedbackBox.className = "feedback-box";
+        feedbackBox.textContent = "";
+
+        q.options.forEach((option, index) => {
+            const button = document.createElement("button");
+
+            button.type = "button";
+            button.className = "answer-option";
+            button.textContent = `${letters[index]}- ${option}`;
+
+            if (userAnswers[currentQuestion] === index) {
+                button.classList.add("selected");
+            }
+
+            if (isChecked) {
+                button.disabled = true;
+
+                if (index === q.correct) {
+                    button.classList.add("correct");
+                } else if (index === userAnswers[currentQuestion]) {
+                    button.classList.add("wrong");
+                }
+            } else {
+                button.addEventListener("click", function () {
+                    userAnswers[currentQuestion] = index;
+                    renderQuestion();
+                });
+            }
+
+            answersBox.appendChild(button);
+        });
+
+        if (isChecked) {
+            if (userAnswers[currentQuestion] === q.correct) {
+                feedbackBox.textContent = "إجابة صحيحة، أحسنت!";
+                feedbackBox.classList.add("correct-feedback");
+            } else {
+                feedbackBox.textContent =
+                    `إجابة غير صحيحة. الإجابة الصحيحة هي: ${letters[q.correct]}- ${q.options[q.correct]}`;
+                feedbackBox.classList.add("wrong-feedback");
+            }
+        }
+
+        prevBtn.disabled = currentQuestion === 0;
+
+        checkBtn.disabled =
+            userAnswers[currentQuestion] === null || isChecked;
+
+        checkBtn.style.display = isChecked ? "none" : "inline-block";
+
+        nextBtn.disabled = !isChecked;
+
+        nextBtn.textContent =
+            currentQuestion === questions.length - 1
+                ? "عرض النتيجة"
+                : "السؤال التالي";
+
+        updateProgress();
+    }
+
+    function updateProgress() {
+        const answered = checkedAnswers.filter(Boolean).length;
+
+        answeredCounter.textContent =
+            `تمت الإجابة: ${answered} من ${questions.length}`;
+
+        progressFill.style.width =
+            `${(answered / questions.length) * 100}%`;
+    }
+
+    checkBtn.addEventListener("click", function () {
+        if (userAnswers[currentQuestion] === null) {
+            return;
+        }
+
+        checkedAnswers[currentQuestion] = true;
+        renderQuestion();
+    });
+
+    prevBtn.addEventListener("click", function () {
+        if (currentQuestion > 0) {
+            currentQuestion--;
+            renderQuestion();
+        }
+    });
+
+    nextBtn.addEventListener("click", function () {
+        if (!checkedAnswers[currentQuestion]) {
+            return;
+        }
+
+        if (currentQuestion < questions.length - 1) {
+            currentQuestion++;
+            renderQuestion();
+        } else {
+            showResult();
+        }
+    });
+
+    function showResult() {
+        let score = 0;
+
+        questions.forEach((question, index) => {
+            if (userAnswers[index] === question.correct) {
+                score++;
+            }
+        });
+
+        quizContent.style.display = "none";
+        resultBox.style.display = "block";
+
+        document.getElementById("result-score").textContent =
+            `درجتك: ${score} من ${questions.length}`;
+
+        let message = "";
+
+        if (score === 12) {
+            message = "ممتاز! لقد أجبت عن جميع الأسئلة إجابة صحيحة.";
+        } else if (score >= 9) {
+            message = "أداء جيد جداً! لديك فهم جيد للموضوع.";
+        } else if (score >= 6) {
+            message = "أداء جيد، ويمكنك مراجعة بعض عناصر الدرس لتحسين نتيجتك.";
+        } else {
+            message = "حاول مراجعة الدرس مرة أخرى ثم أعد الاختبار.";
+        }
+
+        document.getElementById("result-message").textContent = message;
+    }
+
+    document.getElementById("restart-btn").addEventListener("click", function () {
+        currentQuestion = 0;
+        userAnswers = new Array(questions.length).fill(null);
+        checkedAnswers = new Array(questions.length).fill(false);
+
+        quizContent.style.display = "block";
+        resultBox.style.display = "none";
+
+        renderQuestion();
+    });
+
+    renderQuestion();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,185 @@
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تواصل معنا | NEXORA</title>
+
+    <link rel="stylesheet" href="css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .contact-section {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 35px;
+            text-align: center;
+        }
+
+        .contact-section h2 {
+            color: #071B36;
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .contact-description {
+            color: #52677B;
+            font-size: 18px;
+            margin-bottom: 45px;
+            line-height: 1.8;
+        }
+
+        .contact-container {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            gap: 35px;
+            flex-wrap: wrap;
+        }
+
+        .contact-card {
+            width: 250px;
+            background-color: #FFFFFF;
+            border: 1px solid #D8EDF5;
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(7,27,54,.10);
+            transition: 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-7px);
+            border-color: #63C7E8;
+        }
+
+        .contact-icon {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            font-weight: bold;
+        }
+
+        .telegram-icon {
+            background-color: #E3F5FC;
+            color: #229ED9;
+        }
+
+        .email-icon {
+            background-color: #EAF7FC;
+            color: #071B36;
+        }
+
+        .contact-card h3 {
+            color: #071B36;
+            font-size: 22px;
+            margin: 10px 0;
+        }
+
+        .contact-card p {
+            color: #52677B;
+            font-size: 15px;
+            direction: ltr;
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 768px) {
+            .contact-section {
+                margin: 30px 15px;
+                padding: 20px;
+            }
+
+            .contact-section h2 {
+                font-size: 25px;
+            }
+
+            .contact-container {
+                gap: 20px;
+            }
+
+            .contact-card {
+                width: 100%;
+                max-width: 280px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">
+        <img src="images/logo.png" alt="شعار NEXORA">
+        <h1 class="site-title"><strong>هيا بنا نتعرف على الأنظمة الذكية وكيف تؤثر على التغيرات المناخية</strong></h1>
+    </div>
+
+    <nav id="nav">
+        <ul>
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="intro.html">المقدمة</a></li>
+            <li><a href="objectives.html">الأهداف</a></li>
+            <li><a href="elements.html">العناصر</a></li>
+            <li><a href="quizzes.html">الاختبارات</a></li>
+            <li><a href="about.html">من نحن</a></li>
+            <li><a href="contact.html" class="active">تواصل معنا</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+
+    <section class="contact-section">
+
+        <h2>تواصل معنا</h2>
+
+        <p class="contact-description">
+            يسعدنا تواصلكم معنا من خلال وسائل التواصل التالية.
+        </p>
+
+        <div class="contact-container">
+
+            <a href="https://t.me/unn_knownnn" target="_blank" class="contact-card">
+
+                <div class="contact-icon telegram-icon">
+                    ✈
+                </div>
+
+                <h3>Telegram</h3>
+
+                <p>@unn_knownnn</p>
+
+            </a>
+
+            <a href="mailto:nourymustafa756@gmail.com" class="contact-card">
+
+                <div class="contact-icon email-icon">
+                    ✉
+                </div>
+
+                <h3>Email</h3>
+
+                <p>nourymustafa756@gmail.com</p>
+
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>جميع الحقوق محفوظة &copy; NEXORA 2026</p>
+</footer>
+
+<script src="js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

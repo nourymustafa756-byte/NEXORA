@@ -1,0 +1,124 @@
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>المقدمة | NEXORA</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="css/bootstrap.rtl.min.css">
+
+    <!-- تنسيقات الموقع -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .intro-section {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 35px;
+        }
+
+        .intro-box {
+            background-color: #F7FCFF;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(7,27,54,.10);
+            border: 1px solid #D8EDF5;
+        }
+
+        .intro-box h2 {
+            text-align: center;
+            color: #071B36;
+            font-size: 30px;
+            margin-top: 0;
+            margin-bottom: 30px;
+        }
+
+        .intro-video {
+            width: 100%;
+            display: block;
+            aspect-ratio: 16 / 9;
+            object-fit: contain;
+            background-color: #071B36;
+            border-radius: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .intro-section {
+                margin: 25px 15px;
+                padding: 15px;
+            }
+
+            .intro-box {
+                padding: 25px 20px;
+            }
+
+            .intro-box h2 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- رأس الموقع -->
+    <header>
+        <div class="brand">
+            <img src="images/logo.png" alt="شعار NEXORA">
+
+            <h1 class="site-title">
+                <strong>
+                    هيا بنا نتعرف على الأنظمة الذكية وكيف تؤثر على التغيرات المناخية
+                </strong>
+            </h1>
+        </div>
+
+        <!-- القائمة الرئيسية -->
+        <nav id="nav">
+            <ul>
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="intro.html" class="active">المقدمة</a></li>
+                <li><a href="objectives.html">الأهداف</a></li>
+                <li><a href="elements.html">العناصر</a></li>
+                <li><a href="quizzes.html">الاختبارات</a></li>
+                <li><a href="about.html">من نحن</a></li>
+                <li><a href="contact.html">تواصل معنا</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- محتوى الصفحة -->
+    <main>
+
+        <section class="intro-section">
+
+            <div class="intro-box">
+
+                <h2>المقدمة</h2>
+
+                <!-- فيديو المقدمة -->
+                <video class="intro-video" controls preload="metadata" playsinline>
+                    <source src="images/المقدمة.mp4" type="video/mp4">
+                    المتصفح لا يدعم تشغيل الفيديو.
+                </video>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- تذييل الموقع -->
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; NEXORA 2026</p>
+    </footer>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

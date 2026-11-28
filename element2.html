@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>العنصر الثاني | NEXORA</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="css/bootstrap.rtl.min.css">
+
+    <!-- تنسيقات الموقع -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* مساحة محتوى العنصر الثاني */
+        .infographic-page {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 35px;
+            background-color: #F7FCFF;
+            border-radius: 25px;
+            box-shadow: 0 4px 15px rgba(7, 27, 54, 0.10);
+            text-align: center;
+        }
+
+        /* عنوان العنصر */
+        .infographic-page h2 {
+            color: #071B36;
+            font-size: 28px;
+            margin-top: 0;
+            margin-bottom: 30px;
+        }
+
+        /* صورة الإنفوجرافيك */
+        .infographic-image img {
+            display: block;
+            width: 100%;
+            max-width: 1050px;
+            height: auto;
+            margin: 0 auto;
+            border-radius: 15px;
+        }
+
+        /* أزرار التنقل */
+        .lesson-navigation {
+            display: flex;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto 40px;
+            padding: 0 35px;
+        }
+
+        .lesson-navigation a {
+            display: inline-block;
+            background-color: #071B36;
+            color: #FFFFFF;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .lesson-navigation a:hover {
+            background-color: #63C7E8;
+            color: #071B36;
+        }
+
+        /* الشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .infographic-page {
+                margin: 25px 15px;
+                padding: 20px;
+            }
+
+            .infographic-page h2 {
+                font-size: 23px;
+            }
+
+            .lesson-navigation {
+                padding: 0 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- رأس الصفحة -->
+    <header>
+        <div class="brand">
+            <img src="images/logo.png" alt="شعار NEXORA">
+
+            <h1 class="site-title">
+                <strong>
+                    هيا بنا نتعرف على الأنظمة الذكية وكيف تؤثر على التغيرات المناخية
+                </strong>
+            </h1>
+        </div>
+
+        <nav id="nav">
+            <ul>
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="intro.html">المقدمة</a></li>
+                <li><a href="objectives.html">الأهداف</a></li>
+                <li><a href="elements.html" class="active">العناصر</a></li>
+                <li><a href="quizzes.html">الاختبارات</a></li>
+                <li><a href="about.html">من نحن</a></li>
+                <li><a href="contact.html">تواصل معنا</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main>
+
+        <section class="infographic-page">
+
+            <h2>إنترنت الأشياء ودوره</h2>
+
+            <div class="infographic-image">
+                <img src="images/element2.png"
+                     alt="إنفوجرافيك إنترنت الأشياء ودوره">
+            </div>
+
+        </section>
+
+        <!-- أزرار التنقل -->
+        <div class="lesson-navigation">
+
+            <a href="element1.html">→ السابق</a>
+
+            <a href="element3.html">التالي ←</a>
+
+        </div>
+
+    </main>
+
+    <!-- تذييل الصفحة -->
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; NEXORA 2026</p>
+    </footer>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
